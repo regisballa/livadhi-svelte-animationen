@@ -1,0 +1,23 @@
+{
+  "name": "livadhi-nature-distilled",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Livadhi: fiktive Marke für Bergkräuter. Schulprojekt zum Thema Svelte-Animationen.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "svelte": "^5.60.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^5.3.0",
+    "@fontsource-variable/raleway": "^5.3.0"
+  }
+}
