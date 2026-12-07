@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/*
+  Livadhi Design-System "Nature Distilled"
+  (erstellt mit dem UI/UX-Pro-Max-Plugin: Stil "Nature Distilled",
+  Schriftpaar "Wellness Calm" = Lora + Raleway)
+
+  Idee: warme Erde aus den Bergen. Creme wie handgeschöpftes Papier,
+  Terrakotta für Aktionen, Oliv für Natur, Sand für Flächen.
+  Alle Textfarben haben mindestens 4,5:1 Kontrast (WCAG AA).
+*/
+@theme {
+  --color-cream: #F5F0E1;      /* Hintergrund */
+  --color-cream-2: #ECE3D0;    /* Sand: Flächen und Karten */
+  --color-ink: #2A2620;        /* Text, 13,2:1 auf Creme */
+  --color-ink-soft: #5E574B;   /* Nebentext, 6,3:1 auf Creme */
+  --color-terra: #9A3412;      /* Aktionen (CTA), 6,4:1 auf Creme */
+  --color-terra-deep: #7C2D12; /* Hover für Aktionen */
+  --color-olive: #5A6A2E;      /* Natur-Akzent, 5,2:1 auf Creme */
+  --color-olive-deep: #3F4A22; /* dunkle Bänder */
+  --color-sage: #A3AD85;
+  --color-clay: #C67B5C;       /* nur Deko, nicht für Text auf Creme */
+  --color-clay-light: #E8B89C; /* Text-Akzent auf dunklem Grund, 8,4:1 */
+  --color-honey: #D9A441;
+  --color-mist: #DCDDC6;
+  --color-hill-far: #E6DCC4;   /* Berge im Hero (wechseln bei Nacht) */
+  --color-hill-mid: #C9BC97;
+  --color-hill-near: #5A6A2E;
+  --color-paper: #F5F0E1;      /* Text auf Fotos und dunklen Bergen, bleibt immer hell */
+  --color-line: #2A2620;       /* Strich der Zeichnungen auf hellen Kacheln, bleibt immer dunkel */
+
+  --font-serif: "Lora Variable", "Lora", Georgia, serif;
+  --font-sans: "Raleway Variable", "Raleway", system-ui, sans-serif;
+
+  --radius-organic: 28px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Raleway hat sonst Mediävalziffern: für Preise und Zahlen gerade Ziffern */
+    font-variant-numeric: lining-nums;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Saubere Zeilenumbrüche: keine einzelnen Wörter allein in der letzten Zeile */
+  h1, h2, h3, .display, blockquote {
+    text-wrap: balance;
+  }
+  p, dd, li {
+    text-wrap: pretty;
+  }
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terra);
+    outline-offset: 3px;
+  }
+  /* Feines Papierkorn über allem: gibt Tiefe ohne Bilder */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[12px] font-bold tracking-[0.16em] uppercase;
+  }
+  .display {
+    @apply font-serif leading-[1.02] font-medium tracking-[-0.025em];
+  }
+  /* Bogenform wie ein Bergtor (für Bilder im Seitenverhältnis 4:5) */
+  .arch {
+    border-radius: 50% 50% var(--radius-organic) var(--radius-organic) / 40% 40% var(--radius-organic) var(--radius-organic);
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/25 px-4 py-2 text-[14px] font-medium transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center gap-3 rounded-full bg-terra px-6 py-3.5 text-[15px] font-bold text-cream shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_14px_28px_-16px_rgba(124,45,18,0.8)] transition-[background-color,box-shadow] duration-300 hover:bg-terra-deep hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_34px_-16px_rgba(124,45,18,0.85)] disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:transition-transform [&_svg]:duration-500 hover:[&_svg]:translate-x-1;
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center gap-3 rounded-full border border-ink/30 px-6 py-3.5 text-[15px] font-bold transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-cream [&_svg]:transition-transform [&_svg]:duration-500 hover:[&_svg]:translate-x-1;
+  }
+}
+
+/* Laufband: reine CSS-Animation, endlos */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+/* Langsames Schweben der Blätter im Hero */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(6px, -14px, 0) rotate(calc(var(--r, 0deg) + 8deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .drift { animation: none !important; }
+}
